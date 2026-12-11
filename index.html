@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DEPI AI & Data Science project roadmap: Public-service appointment attendance — a group-level analysis of synthetic appointment records.">
+<title>DEPI · Public-Service Appointment Attendance — Project Roadmap</title>
+<style>
+@font-face{font-family:'Alex';src:url('assets/fonts/Alexandria-Light.ttf') format('truetype');font-weight:300;}
+@font-face{font-family:'Alex';src:url('assets/fonts/Alexandria-Regular.ttf') format('truetype');font-weight:400;}
+@font-face{font-family:'Alex';src:url('assets/fonts/Alexandria-Medium.ttf') format('truetype');font-weight:500;}
+@font-face{font-family:'Alex';src:url('assets/fonts/Alexandria-SemiBold.ttf') format('truetype');font-weight:600;}
+@font-face{font-family:'Alex';src:url('assets/fonts/Alexandria-Bold.ttf') format('truetype');font-weight:700;}
+@font-face{font-family:'Alex';src:url('assets/fonts/Alexandria-ExtraBold.ttf') format('truetype');font-weight:800;}
+@font-face{font-family:'Alex';src:url('assets/fonts/Alexandria-Black.ttf') format('truetype');font-weight:900;}
+@font-face{font-family:'Arslan';src:url('assets/fonts/Arslan-Wessam-B.ttf') format('truetype');font-weight:400;}
+
+:root{
+  --blue:#014976;
+  --deep:#012F4E;
+  --ink:#0A3A5C;
+  --orange:#FBAE42;
+  --orange-d:#B46A0F;
+  --paper:#F4F3EF;
+  --sand:#EDE8DE;
+  --mist:#E6EFF5;
+  --line:rgba(1,73,118,.16);
+  --pad:clamp(18px,4.2vw,68px);
+  --max:1320px;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Alex',sans-serif;
+  color:var(--blue);
+  background:
+    radial-gradient(900px 560px at 92% -4%,rgba(1,73,118,.10),transparent 70%),
+    radial-gradient(700px 520px at -8% 26%,rgba(251,174,66,.11),transparent 70%),
+    radial-gradient(700px 700px at 50% 110%,rgba(1,73,118,.06),transparent 70%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.grain{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.28;mix-blend-mode:multiply;
+  background-image:radial-gradient(rgba(1,73,118,.10) .55px,transparent .6px);background-size:5px 5px;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+section{scroll-margin-top:88px;}
+
+/* ---------- HEADER ---------- */
+.site-head{
+  position:sticky;top:0;z-index:70;
+  background:linear-gradient(96deg,#014976 0%,#013B61 58%,#012C48 100%);
+  color:#fff;padding:13px var(--pad);
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  box-shadow:0 8px 24px rgba(1,47,78,.24);
+}
+.site-head::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:3px;
+  background:linear-gradient(90deg,var(--orange) 0%,var(--orange) 24%,rgba(251,174,66,.12) 58%,var(--orange) 100%);}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none;}
+.mark{width:42px;height:42px;border-radius:10px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.36);}
+.mark svg{width:28px;height:28px;}
+.brand .wm{display:flex;flex-direction:column;gap:2px;}
+.brand .name{font-size:23px;font-weight:900;letter-spacing:5px;line-height:1;}
+.brand .sub{font-size:8.5px;font-weight:500;letter-spacing:2.4px;color:rgba(255,255,255,.72);}
+.head-track{font-size:12px;font-weight:600;color:rgba(255,255,255,.9);margin-right:auto;padding-left:12px;border-left:1px solid rgba(255,255,255,.2);}
+.head-track b{color:var(--orange);font-size:10px;letter-spacing:2px;display:block;margin-bottom:2px;}
+.nav{display:flex;gap:clamp(10px,1.8vw,26px);flex-wrap:wrap;align-items:center;}
+.nav a{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;text-decoration:none;
+  color:rgba(255,255,255,.78);padding:6px 0;border-bottom:2px solid transparent;transition:.25s;}
+.nav a:hover,.nav a:focus-visible{color:#fff;border-color:var(--orange);}
+.nav .nav-dl{color:var(--orange);}
+
+/* ---------- LAYOUT HELPERS ---------- */
+.wrap{max-width:var(--max);margin:0 auto;width:100%;}
+.sec{padding:clamp(58px,7vw,104px) var(--pad);}
+.sec.tint{background:linear-gradient(180deg,rgba(230,239,245,.72),rgba(244,243,239,.35));border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.sec-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(26px,3.4vw,44px);}
+.sec-no{font-size:13px;font-weight:900;letter-spacing:2px;color:var(--orange-d);}
+.sec-head h2{font-size:clamp(28px,3.4vw,46px);font-weight:900;letter-spacing:-.6px;line-height:1;color:var(--deep);margin:0;}
+.sec-head p{font-size:clamp(13px,1.2vw,15px);font-weight:500;color:rgba(10,58,92,.7);margin:0;}
+.card{background:rgba(255,255,255,.92);border:1px solid rgba(1,73,118,.12);border-radius:5px;
+  box-shadow:0 14px 32px rgba(1,47,78,.09);padding:clamp(20px,2.4vw,32px);}
+.card h3{font-size:clamp(18px,1.8vw,23px);font-weight:900;color:var(--deep);margin:0 0 4px;}
+
+/* ---------- HERO ---------- */
+.hero{padding:clamp(58px,8vw,118px) var(--pad) clamp(40px,5vw,72px);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;right:-120px;top:-180px;width:620px;height:620px;border-radius:50%;
+  border:1px solid rgba(1,73,118,.08);box-shadow:0 0 0 90px rgba(1,73,118,.025),0 0 0 180px rgba(1,73,118,.018);pointer-events:none;}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.8fr);gap:clamp(28px,5vw,88px);align-items:center;}
+.kicker{display:flex;align-items:center;gap:12px;font-size:clamp(10px,1vw,13px);font-weight:800;letter-spacing:3.4px;color:var(--orange-d);flex-wrap:wrap;}
+.kicker i{width:48px;height:3px;background:var(--orange);display:block;flex:none;}
+h1{font-size:clamp(38px,5.6vw,86px);font-weight:900;line-height:1.01;letter-spacing:-.028em;color:var(--deep);margin:16px 0 0;}
+h1 em{font-style:normal;color:var(--blue);display:block;}
+h1 span{display:block;}
+.subtitle{font-size:clamp(15px,1.5vw,20px);font-weight:300;line-height:1.5;color:var(--ink);max-width:760px;margin:20px 0 0;}
+.subtitle b{font-weight:700;color:var(--blue);}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:3px;text-decoration:none;
+  font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:transform .25s,box-shadow .25s,background .25s;}
+.btn:hover{transform:translateY(-2px);}
+.btn-primary{background:var(--orange);color:var(--deep);box-shadow:0 10px 22px rgba(226,147,32,.26);}
+.btn-primary:hover{background:#FFC267;box-shadow:0 14px 28px rgba(226,147,32,.34);}
+.btn-ghost{border:1px solid var(--blue);color:var(--blue);background:rgba(255,255,255,.5);}
+.btn-ghost:hover{background:#fff;}
+.hero-stat{position:relative;text-align:right;padding:20px 0;}
+.arabic{font-family:'Arslan',serif;font-size:clamp(38px,5.2vw,76px);color:rgba(1,73,118,.15);line-height:1;
+  position:absolute;right:0;top:-34px;white-space:nowrap;pointer-events:none;}
+.stat-num{font-size:clamp(74px,10vw,150px);font-weight:900;line-height:.86;letter-spacing:-.055em;color:var(--orange);position:relative;}
+.stat-rule{height:3px;width:min(100%,420px);margin:22px 0 12px auto;background:linear-gradient(90deg,transparent,var(--orange));}
+.stat-cap{font-size:clamp(10px,1vw,13px);font-weight:800;letter-spacing:3.4px;color:var(--blue);}
+.stat-note{font-size:clamp(11px,1.05vw,13px);color:var(--ink);margin-top:8px;line-height:1.5;}
+.hero-foot{display:flex;gap:clamp(16px,3vw,48px);flex-wrap:wrap;margin-top:clamp(40px,5vw,72px);padding-top:20px;border-top:1px solid var(--line);}
+.hero-foot div{display:flex;align-items:center;gap:9px;font-size:clamp(11px,1.1vw,14px);font-weight:700;color:var(--ink);}
+.hero-foot div::before{content:'';width:7px;height:7px;background:var(--orange);flex:none;transform:rotate(45deg);}
+
+/* ---------- ROADMAP ---------- */
+.road-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);}
+.rcard{position:relative;padding:clamp(20px,2vw,28px);min-height:224px;background:rgba(255,255,255,.92);
+  border:1px solid rgba(1,73,118,.12);border-radius:4px;box-shadow:0 12px 26px rgba(1,47,78,.08);overflow:visible;}
+.rcard::before{content:'';position:absolute;left:0;top:0;width:100%;height:4px;background:var(--blue);}
+.rcard:nth-child(even)::before{background:var(--orange);}
+.rcard:not(:nth-child(3n))::after{content:'→';position:absolute;right:-17px;top:50%;transform:translateY(-50%);
+  color:var(--blue);font-size:20px;font-weight:700;z-index:2;}
+.r-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.r-num{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--orange-d);}
+.r-ico{width:30px;height:30px;color:var(--blue);flex:none;}
+.r-ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.rcard h3{font-size:clamp(17px,1.6vw,21px);font-weight:800;color:var(--deep);margin:12px 0 10px;}
+.rcard ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+.rcard li{font-size:clamp(12px,1.15vw,14px);line-height:1.35;color:var(--ink);padding-left:13px;position:relative;}
+.rcard li::before{content:'';position:absolute;left:0;top:6px;width:5px;height:5px;background:var(--orange);border-radius:1px;}
+
+/* ---------- DUO / WORKFLOW / STACK ---------- */
+.duo{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(18px,2.4vw,34px);align-items:stretch;}
+.flow-card{border-left:5px solid var(--blue);background:linear-gradient(155deg,rgba(230,239,245,.9),rgba(248,250,251,.9));}
+.stack-card{background:linear-gradient(150deg,#014976,#012F4E);color:#fff;border:none;position:relative;overflow:hidden;}
+.stack-card::after{content:'';position:absolute;right:-70px;bottom:-100px;width:250px;height:250px;border:1px solid rgba(255,255,255,.09);border-radius:50%;}
+.stack-card h3{color:#fff;}
+.stack-card .card-sub{color:var(--orange);font-size:10px;font-weight:800;letter-spacing:2.2px;margin-bottom:18px;}
+.flow{list-style:none;margin:18px 0 0;padding:0 0 0 26px;position:relative;}
+.flow::before{content:'';position:absolute;left:5px;top:9px;bottom:16px;width:2px;background:linear-gradient(var(--blue),rgba(1,73,118,.16));}
+.flow li{position:relative;padding:0 0 16px;}
+.flow li::before{content:'';position:absolute;left:-26px;top:3px;width:11px;height:11px;border-radius:50%;
+  background:var(--paper);border:3px solid var(--blue);}
+.flow li:last-child::before{background:var(--orange);border-color:var(--orange);box-shadow:0 0 0 4px rgba(251,174,66,.2);}
+.flow .sl{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--orange-d);}
+.flow .st{font-size:clamp(13px,1.25vw,15px);font-weight:600;color:var(--deep);margin-top:3px;line-height:1.3;}
+.badges{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;}
+.badge{padding:9px 15px;border-radius:3px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  font-size:clamp(12px,1.15vw,14px);font-weight:700;}
+.badge.o{background:rgba(251,174,66,.16);border-color:rgba(251,174,66,.5);color:#FFD58A;}
+.stack-note{margin-top:22px;font-size:clamp(11px,1.05vw,13px);color:rgba(255,255,255,.68);position:relative;z-index:1;}
+
+/* ---------- FINDINGS ---------- */
+.find-card{border-top:5px solid var(--orange);padding:clamp(22px,2.6vw,36px);}
+.find-hero{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);flex-wrap:wrap;padding-bottom:18px;border-bottom:1px dashed var(--line);}
+.find-big{font-size:clamp(44px,5.2vw,74px);font-weight:900;line-height:.9;letter-spacing:-.03em;color:var(--orange);}
+.find-txt b{display:block;font-size:clamp(13px,1.25vw,15px);font-weight:800;color:var(--blue);margin-bottom:5px;}
+.find-txt span{font-size:clamp(12px,1.15vw,14px);color:var(--ink);}
+.bar-groups{display:grid;gap:0;margin-top:10px;}
+.bgroup{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(1,73,118,.08);}
+.bgroup:last-child{border-bottom:none;}
+.blab{font-size:11px;font-weight:800;letter-spacing:1.8px;color:var(--blue);line-height:1.3;}
+.blab small{display:block;font-size:10px;font-weight:500;letter-spacing:.3px;color:rgba(10,58,92,.55);margin-top:4px;}
+.bar{display:grid;grid-template-columns:132px minmax(0,1fr) 46px;gap:10px;align-items:center;margin-top:8px;}
+.bar:first-child{margin-top:0;}
+.bar .bn{font-size:clamp(11px,1.05vw,13px);font-weight:600;color:var(--ink);text-align:right;}
+.bar .bt{display:block;height:10px;background:rgba(1,73,118,.09);border-radius:1px;overflow:hidden;}
+.bar .bf{display:block;height:100%;background:var(--blue);}
+.bar .bf.soft{background:linear-gradient(90deg,#4E85A7,#9DBDCE);}
+.bar .bf.hi{background:var(--orange);}
+.bar .bv{font-size:clamp(11px,1.05vw,13px);font-weight:800;color:var(--blue);}
+.find-note{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:clamp(10.5px,1.02vw,12.5px);
+  line-height:1.6;color:rgba(10,58,92,.8);}
+.find-note b{color:var(--orange-d);}
+
+/* ---------- TIMELINE ---------- */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;min-height:158px;}
+.tl-line{position:absolute;left:0;right:0;top:70px;height:2px;background:linear-gradient(90deg,var(--blue),rgba(1,73,118,.28));}
+.tl-item{position:relative;height:158px;text-align:center;min-width:0;}
+.tl-item .dot{position:absolute;left:50%;top:64px;width:12px;height:12px;margin-left:-6px;border-radius:50%;
+  background:var(--orange);box-shadow:0 0 0 4px var(--paper),0 0 0 5px rgba(251,174,66,.45);z-index:1;}
+.tl-item .t{position:absolute;left:2px;right:2px;font-size:clamp(10px,1.02vw,12.5px);font-weight:700;color:var(--deep);line-height:1.25;}
+.tl-item .k{display:block;font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--orange-d);margin-bottom:2px;}
+.tl-item:nth-child(odd) .t{top:8px;}
+.tl-item:nth-child(even) .t{top:90px;}
+
+/* ---------- FUTURE / OUTCOMES ---------- */
+.future-card{border-left:5px solid var(--orange);}
+.f-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin-top:16px;}
+.f-item{display:flex;gap:9px;align-items:flex-start;font-size:clamp(12px,1.15vw,14px);font-weight:600;color:var(--ink);line-height:1.35;}
+.f-item b{color:var(--orange-d);font-weight:900;flex:none;}
+.caveat{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:clamp(10.5px,1.02vw,12.5px);color:rgba(10,58,92,.78);line-height:1.5;}
+.caveat b{color:var(--orange-d);}
+.out-card{background:linear-gradient(120deg,rgba(1,73,118,.98),rgba(2,58,92,.98));color:#fff;border:none;position:relative;overflow:hidden;}
+.out-card::before{content:'';position:absolute;right:-50px;top:-80px;width:230px;height:230px;border:1px solid rgba(255,255,255,.09);border-radius:50%;}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18);}
+.out-head h3{color:#fff;}
+.out-head span{font-size:10px;font-weight:800;letter-spacing:2.2px;color:var(--orange);}
+.o-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 22px;margin-top:16px;position:relative;z-index:1;}
+.o-item{display:flex;gap:9px;align-items:center;font-size:clamp(12px,1.15vw,14px);font-weight:600;line-height:1.25;color:rgba(255,255,255,.95);}
+.ck{width:19px;height:19px;flex:none;border-radius:50%;background:var(--orange);color:var(--deep);
+  display:grid;place-items:center;font-size:11px;font-weight:900;}
+
+/* ---------- FOOTER ---------- */
+footer{padding:26px var(--pad) 36px;border-top:1px solid var(--line);font-size:clamp(10px,1vw,12px);
+  font-weight:600;color:rgba(10,58,92,.62);}
+.foot-in{max-width:var(--max);margin:0 auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+footer b{color:var(--blue);font-weight:800;letter-spacing:1.4px;}
+footer a{text-decoration:none;color:var(--blue);font-weight:800;}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0ms);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-stat{text-align:left;padding-top:10px;}
+  .arabic{right:auto;left:0;}
+  .stat-rule{margin-left:0;margin-right:auto;}
+  .road-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .rcard:nth-child(3n)::after{display:none;}
+  .rcard:nth-child(2n)::after{display:none;}
+  .duo{grid-template-columns:1fr;}
+}
+@media (max-width:760px){
+  .head-track{display:none;}
+  .nav{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent);}
+  .nav::-webkit-scrollbar{display:none;}
+  .nav a{white-space:nowrap;}
+  .road-grid{grid-template-columns:1fr;}
+  .rcard{min-height:0;}
+  .rcard:not(:last-child)::after{content:'↓';right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%);}
+  .bgroup{grid-template-columns:1fr;gap:4px;}
+  .bar{grid-template-columns:110px minmax(0,1fr) 40px;}
+  .f-items,.o-list{grid-template-columns:1fr;}
+  .timeline{display:block;padding-left:24px;min-height:0;}
+  .tl-line{left:5px;right:auto;top:0;bottom:0;width:2px;height:auto;}
+  .tl-item{height:auto;min-height:52px;text-align:left;padding-bottom:16px;}
+  .tl-item .dot{left:-24px;top:3px;margin-left:0;}
+  .tl-item .t,.tl-item:nth-child(odd) .t,.tl-item:nth-child(even) .t{position:static;display:block;margin:0;}
+}
+@media (max-width:440px){
+  .brand .sub{display:none;}
+  .bar{grid-template-columns:1fr 40px;}
+  .bar .bn{text-align:left;}
+  .bar .bt{grid-column:1/2;}
+  .bar .bv{grid-column:2/3;grid-row:1/3;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;transition:none;}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="site-head">
+  <a class="brand" href="#top">
+    <div class="mark"><svg viewBox="0 0 48 48" fill="none">
+      <path d="M9 36h30" stroke="#FBAE42" stroke-width="3" stroke-linecap="round"/>
+      <path d="M13 29h22" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <path d="M17 22h14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      <path d="M21 15h6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+    </svg></div>
+    <div class="wm"><span class="name">DEPI</span><span class="sub">DIGITAL EGYPT PIONEERS INITIATIVE</span></div>
+  </a>
+  <div class="head-track"><b>TRACK / المسار</b>AI &amp; Data Science — Data Scientist</div>
+  <nav class="nav" aria-label="Page sections">
+    <a href="#roadmap">Roadmap</a><a href="#engine">Workflow</a><a href="#findings">Findings</a>
+    <a href="#timeline">Timeline</a><a href="#outcomes">Outcomes</a>
+    <a class="nav-dl" href="DEPI_Attendance_Roadmap.png" download>↓ Slide PNG</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <div class="kicker"><i></i>PROJECT ROADMAP &nbsp;/&nbsp; DATA SCIENCE TRACK</div>
+        <h1><em>PUBLIC-SERVICE</em><span>APPOINTMENT ATTENDANCE</span></h1>
+        <p class="subtitle">Group-level analysis of <b>synthetic appointment records</b> — attendance, no-shows and cancellations by lead time, time of day and appointment type.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#roadmap">Explore roadmap <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="DEPI_Attendance_Roadmap.png" download>Download slide 2560×1440</a>
+        </div>
+      </div>
+      <div class="hero-stat reveal" style="--d:120ms">
+        <div class="arabic" lang="ar">تحليل الحضور</div>
+        <div class="stat-num">83.2%</div>
+        <div class="stat-rule"></div>
+        <div class="stat-cap">OVERALL ATTENDANCE RATE</div>
+        <div class="stat-note">attended ÷ (attended + no-show) · n = 790<br>903 valid records · no person-level conclusions</div>
+      </div>
+    </div>
+    <div class="hero-foot reveal" style="--d:180ms">
+      <div>1,000 raw appointments</div><div>903 valid after cleaning</div><div>97 rows excluded</div><div>4 outcome classes</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="roadmap">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">01</span><h2>Project Roadmap</h2><p>From raw records to an operational dashboard</p></div>
+    <div class="road-grid">
+      <article class="rcard reveal" style="--d:0ms">
+        <div class="r-top"><span class="r-num">01 / OVERVIEW</span><span class="r-ico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span></div>
+        <h3>Project Overview</h3><ul><li>Synthetic appointment records</li><li>1,000 raw rows · 2025 dates</li><li>Group-level only</li><li>No person-level conclusions</li></ul>
+      </article>
+      <article class="rcard reveal" style="--d:70ms">
+        <div class="r-top"><span class="r-num">02 / PROBLEM</span><span class="r-ico"><svg viewBox="0 0 24 24"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9v5M12 17.5v.5"/></svg></span></div>
+        <h3>Business Problem</h3><ul><li>Understand attendance &amp; no-shows</li><li>Separate cancelled / rescheduled</li><li>Improve service operations</li><li>Without judging individuals</li></ul>
+      </article>
+      <article class="rcard reveal" style="--d:140ms">
+        <div class="r-top"><span class="r-num">03 / SOLUTION</span><span class="r-ico"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.1 1 1.6h5c.1-.5.4-1.1 1-1.6A6 6 0 0 0 12 3z"/></svg></span></div>
+        <h3>Proposed Solution</h3><ul><li>Clean → measure → qualify</li><li>Bands: lead time / time / type</li><li>Recommendations + dashboard</li></ul>
+      </article>
+      <article class="rcard reveal" style="--d:210ms">
+        <div class="r-top"><span class="r-num">04 / DATA QUALITY</span><span class="r-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span></div>
+        <h3>Data Quality</h3><ul><li>1,000 → 903 valid rows</li><li>97 excluded · 40 duplicates</li><li>4 outcome classes</li><li>Privacy: no IDs in outputs</li></ul>
+      </article>
+      <article class="rcard reveal" style="--d:280ms">
+        <div class="r-top"><span class="r-num">05 / ANALYTICS</span><span class="r-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span></div>
+        <h3>Analytics &amp; Rates</h3><ul><li>83.2% attendance (n=790)</li><li>Rates + 95% margin of error</li><li>Small groups flagged (n&lt;30)</li><li>Dominance check</li></ul>
+      </article>
+      <article class="rcard reveal" style="--d:350ms">
+        <div class="r-top"><span class="r-num">06 / DELIVERY</span><span class="r-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4M7 12h7"/></svg></span></div>
+        <h3>Delivery</h3><ul><li>4-page Streamlit GUI</li><li>3 charts + recommendation note</li><li>Acceptance checks passed</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="engine">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">02</span><h2>How It Works</h2><p>The actual data flow and the tools used</p></div>
+    <div class="duo">
+      <div class="card flow-card reveal">
+        <h3>Analysis Workflow</h3><div class="card-sub" style="color:var(--orange-d);font-size:10px;font-weight:800;letter-spacing:2px;margin-top:6px">DATA FLOW</div>
+        <ol class="flow">
+          <li><div class="sl">INPUT</div><div class="st">appointments_synthetic.csv · 1,000 rows</div></li>
+          <li><div class="sl">PROCESS</div><div class="st">project2_attendance.ipynb · pandas · Stages 1–5</div></li>
+          <li><div class="sl">CLEAN OUTPUT</div><div class="st">work_table.csv · 903 rows · no identifiers</div></li>
+          <li><div class="sl">MEASURE</div><div class="st">analysis table · rates + 95% margin of error</div></li>
+          <li><div class="sl">VISUALISE</div><div class="st">3 charts · lead time / type / time of day</div></li>
+          <li><div class="sl">PRESENT</div><div class="st">app.py · Streamlit · 4 interactive pages</div></li>
+        </ol>
+      </div>
+      <div class="card stack-card reveal" style="--d:100ms">
+        <h3>Technology Stack</h3><div class="card-sub">EXPLICITLY USED</div>
+        <div class="badges">
+          <span class="badge o">Python</span><span class="badge">pandas</span>
+          <span class="badge">Matplotlib</span><span class="badge">Seaborn</span>
+          <span class="badge o">Streamlit</span><span class="badge">Altair</span>
+          <span class="badge">Jupyter</span><span class="badge">CSV</span>
+        </div>
+        <p class="stack-note">Local notebook analysis + CSV outputs + Streamlit dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="findings">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">03</span><h2>Key Findings</h2><p>Group-level associations, not individual predictions</p></div>
+    <div class="card find-card reveal">
+      <div class="find-hero">
+        <div class="find-big">83.2%</div>
+        <div class="find-txt"><b>Overall attendance rate · denominator 790</b><span>113 cancelled / rescheduled visits are reported separately — not counted as missed.</span></div>
+      </div>
+      <div class="bar-groups">
+        <div class="bgroup">
+          <div class="blab">LEAD TIME<small>Booking → appointment</small></div>
+          <div>
+            <div class="bar"><span class="bn">0–3 days</span><span class="bt"><span class="bf" style="width:92%"></span></span><span class="bv">92%</span></div>
+            <div class="bar"><span class="bn">15+ days</span><span class="bt"><span class="bf soft" style="width:72%"></span></span><span class="bv">72%</span></div>
+          </div>
+        </div>
+        <div class="bgroup">
+          <div class="blab">TIME OF DAY<small>Scheduled slot</small></div>
+          <div>
+            <div class="bar"><span class="bn">Morning 09–12</span><span class="bt"><span class="bf" style="width:87%"></span></span><span class="bv">87%</span></div>
+            <div class="bar"><span class="bn">Late 15–17</span><span class="bt"><span class="bf soft" style="width:76%"></span></span><span class="bv">76%</span></div>
+          </div>
+        </div>
+        <div class="bgroup">
+          <div class="blab">APPOINTMENT TYPE<small>Service category</small></div>
+          <div>
+            <div class="bar"><span class="bn">Business license</span><span class="bt"><span class="bf hi" style="width:92%"></span></span><span class="bv">92%</span></div>
+            <div class="bar"><span class="bn">Vaccination</span><span class="bt"><span class="bf soft" style="width:77%"></span></span><span class="bv">77%</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="find-note"><b>CAVEATS</b> &nbsp;Small groups (Legal Aid n=20, Unknown n=7) are flagged, not interpreted · General Service = 40% of the base; removing it shifts the overall rate by −1.1 pp · associations, not causes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec tint" id="timeline">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">04</span><h2>Development Timeline</h2><p>Nine stages in project2_attendance.ipynb</p></div>
+    <div class="timeline reveal" id="tl">
+      <div class="tl-line" aria-hidden="true"></div>
+      <div class="tl-item"><div class="t"><span class="k">01</span>Setup</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">02</span>Outcomes</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">03</span>Data quality</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">04</span>Banding</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">05</span>Rates</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">06</span>Uncertainty</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">07</span>Rate charts</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">08</span>Recommendations</div><span class="dot"></span></div>
+      <div class="tl-item"><div class="t"><span class="k">09</span>Acceptance checks</div><span class="dot"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="outcomes">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="sec-no">05</span><h2>Next Steps &amp; Outcomes</h2><p>Operational questions and what was delivered</p></div>
+    <div class="duo">
+      <div class="card future-card reveal">
+        <h3>Future Improvements</h3>
+        <div class="f-items">
+          <div class="f-item"><b>01</b><span>Extra reminder for bookings made 15+ days ahead</span></div>
+          <div class="f-item"><b>02</b><span>Stronger reminder — or lower-impact use — for late-day slots</span></div>
+          <div class="f-item"><b>03</b><span>Investigate the lowest-attendance service type</span></div>
+          <div class="f-item"><b>04</b><span>Track cancellations separately and re-offer freed slots</span></div>
+        </div>
+        <p class="caveat"><b>CAVEAT</b> &nbsp;Associations, not causes · No person-level prediction — deliberately out of scope.</p>
+      </div>
+      <div class="card out-card reveal" style="--d:100ms">
+        <div class="out-head"><h3>Project Outcomes</h3><span>DELIVERABLES</span></div>
+        <div class="o-list">
+          <div class="o-item"><span class="ck">✓</span>Valid 903-row analysis dataset</div>
+          <div class="o-item"><span class="ck">✓</span>Attendance &amp; no-show rate tables</div>
+          <div class="o-item"><span class="ck">✓</span>3 visual analytics charts</div>
+          <div class="o-item"><span class="ck">✓</span>Recommendation note</div>
+          <div class="o-item"><span class="ck">✓</span>4-page Streamlit dashboard</div>
+          <div class="o-item"><span class="ck">✓</span>Privacy-safe outputs (no IDs)</div>
+          <div class="o-item"><span class="ck">✓</span>Acceptance checks passed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div><b>SOURCE</b> &nbsp;project2_attendance.ipynb · appointments_synthetic.csv · outputs/ · app.py</div>
+    <div><b>DEPI</b> &nbsp;/&nbsp; AI &amp; DATA SCIENCE &nbsp;/&nbsp; GROUP-LEVEL &nbsp;/&nbsp; SYNTHETIC DATA</div>
+    <a href="#top">↑ Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(e){e.classList.add('in');});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(function(e){io.observe(e);});
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},2500);
+})();
+</script>
+</body>
+</html>
